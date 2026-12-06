@@ -32,8 +32,6 @@ int main(int argc, char** argv) {
     int exit_code = 0;
     if (rank == 0) {
         const bool ok = check_shortest_paths(costs, d, o.n);
-
-
         if (o.header) print_csv_header();
         print_csv_row("broadcast", p, nodes, o.n, seconds, ok);
         exit_code = ok ? 0 : 1;

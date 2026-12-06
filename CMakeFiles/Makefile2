@@ -242,9 +242,9 @@ CMakeFiles/pipelined.dir/clean:
 # Target rules for target CMakeFiles/unit_tests.dir
 
 # All Build rule for target.
+CMakeFiles/unit_tests.dir/all: CMakeFiles/floyd_lib.dir/all
 CMakeFiles/unit_tests.dir/all: googletest/googletest/CMakeFiles/gtest.dir/all
 CMakeFiles/unit_tests.dir/all: googletest/googletest/CMakeFiles/gtest_main.dir/all
-CMakeFiles/unit_tests.dir/all: CMakeFiles/floyd_lib.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/unit_tests.dir/build.make CMakeFiles/unit_tests.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/unit_tests.dir/build.make CMakeFiles/unit_tests.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/CMakeFiles --progress-num=20,21 "Built target unit_tests"
@@ -296,8 +296,8 @@ googletest/googlemock/CMakeFiles/gmock.dir/clean:
 # Target rules for target googletest/googlemock/CMakeFiles/gmock_main.dir
 
 # All Build rule for target.
-googletest/googlemock/CMakeFiles/gmock_main.dir/all: googletest/googlemock/CMakeFiles/gmock.dir/all
 googletest/googlemock/CMakeFiles/gmock_main.dir/all: googletest/googletest/CMakeFiles/gtest.dir/all
+googletest/googlemock/CMakeFiles/gmock_main.dir/all: googletest/googlemock/CMakeFiles/gmock.dir/all
 	$(MAKE) $(MAKESILENT) -f googletest/googlemock/CMakeFiles/gmock_main.dir/build.make googletest/googlemock/CMakeFiles/gmock_main.dir/depend
 	$(MAKE) $(MAKESILENT) -f googletest/googlemock/CMakeFiles/gmock_main.dir/build.make googletest/googlemock/CMakeFiles/gmock_main.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/CMakeFiles --progress-num=10,11 "Built target gmock_main"

@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -isystem /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/include -isystem /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest
 
-CXX_FLAGS = -g -std=c++17 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
+CXX_FLAGS = -g -std=c++17 -Wall -Wextra -Wpedantic
 

@@ -4,7 +4,7 @@
 #include <chrono>
 #include "common.hpp"
 #include <thread>
-
+#include <array>
 // Requirement 1: parallel Floyd with one-to-all broadcasts
 // (Section 10.4.2, 2-D block mapping, Algorithm 10.4, Figures 10.7 and 10.8).
 // See include/floyd.hpp for the exact contract.
@@ -25,17 +25,47 @@
 // The stub leaves d unchanged, so bin/broadcast reports ok=0.
 
 
-
-int idx_flat(int n, int x, int y) {
-    return (y * n) + x;
+int digits(int n) {
+    if (n == 0) return 1;
+    // Cast to long long before abs() to avoid INT_MIN overflow
+    return static_cast<int>(std::log10(std::abs(static_cast<long long>(n)))) + 1;
 }
 
+void printMatrix(const std::vector<int>& flat, int rows, int cols, int p_rows, int p_cols) {
+
+    std::string str = "";
+    for (int r = 0; r < rows; ++r) {
+        if (r != 0 && r%p_rows == 0) str.append("\n");
+        for (int c = 0; c < cols; ++c) {
+            if (c != 0 && c%p_cols == 0) str.append("  ");
+
+            int n = flat[r * cols + c];
+            std::string val = std::to_string(n);
+            if (n == INF) {
+                val = "II  ";
+                str.append(val);
+            }
+            else {
+                str.append(val);
+                for (int i = digits(n); i < 4; i++) {
+                    str.append(" ");
+                }
+            }
+
+
+
+        }
+        str.append("\n");
+
+    }
+    // std::cout << str << std::endl;
+}
 
 
 
 struct PBlock {
 
-    PBlock(std::vector<int> flat_vec, int number_rows, int number_cols, int offset_rows, int offset_cols) {
+    PBlock(const std::vector<int> flat_vec, int number_rows, int number_cols, int offset_rows, int offset_cols) {
         vec = flat_vec;
         n_rows = number_rows;
         n_cols = number_cols;
@@ -45,7 +75,7 @@ struct PBlock {
     }
 
     PBlock(int number_rows, int number_cols, int offset_rows, int offset_cols) {
-        vec.resize(number_rows * number_cols, 0);
+        vec.resize(number_rows * number_cols, INF);
         n_rows = number_rows;
         n_cols = number_cols;
 
@@ -152,140 +182,87 @@ struct PBlock {
         return get(row_idx, col_idx);
     }
 
-
+    void print(int p_rows, int p_cols) {
+        return;
+        // printMatrix(vec, n_rows, n_cols, p_rows, p_cols);
+    }
 };
 
-void print_vec(std::vector<int>& v, int dim = 0, int block_dim = 0) {
-    std::string str = "[";
-    int i = 0;
-    int j = 0;
 
-
-    for (int val : v) {
-        if (dim != 0 && i%dim == 0) {
-            str.append("\n");
-            if (block_dim != 0 && j%block_dim == 0)
-                str.append("\n");
-            j++;
-        }
-
-        i++;
-
-        if (val == INF) str.append("II").append(", ");
-        else str.append(std::to_string(val)).append(", ");
-        if (val < 10) str.append(" ");
-
-        if (block_dim != 0 && i%block_dim == 0) str.append("  ");
-
-    }
-    str.append("]");
-    // std::cout << str << std::endl;
-
-
-}
-
-
-
-int sample_flat(std::vector<int>& d, int n, int x, int y) {
-
-    return d[idx_flat(n, x, y)];
-
-}
-
-
-
-std::vector<int> get_pblock_row(const std::vector<int>& d, size_t num_rows, size_t num_cols, size_t target_row) {
-    std::vector<int> row;
-    row.reserve(num_rows);
-
-    for (int i = 0; i < num_cols; i++) {
-        int offset = num_cols * target_row;
-        row.push_back(d[i + offset]);
-    }
-
-    return row;
-}
-
-bool get_pblock_idx(int p_idx, int k, int block_dim, int& out_idx) {
-    out_idx = -1;
-    int n_idx = p_idx * block_dim;
-    if (k < n_idx) return false;
-    if (k >= p_idx + block_dim) return false;
-    n_idx = (p_idx * block_dim) - k;
-    return true;
-}
 
 
 
 void broadcast_floyd(std::vector<int>& d, int n, MPI_Comm comm) {
+
+
     int npes;
     int myrank;
 
-    bool pad_even = false;
-    if (n % 2 != 0) pad_even = true;
-    n += int(pad_even);
 
     MPI_Comm_size(comm, &npes);
     MPI_Comm_rank(comm, &myrank);
 
-    int npes_dim = sqrt(npes);
-    int block_dim = n / npes_dim;
+    int _dims[2] = {0, 0};
+    MPI_Dims_create(npes, 2, _dims);
 
-    print_vec(d, n, block_dim);
-
-
-    int p_row = myrank / npes_dim;
-    int p_col = myrank % npes_dim;
+    int periods[2] = {0, 0}; // Set to 1 if periodic boundaries are needed
+    MPI_Comm cart_comm;
+    MPI_Cart_create(comm, 2, _dims, periods, 0, &cart_comm);
 
 
-    // std::cout << "n: " << n << std::endl;
-    // std::cout << "npes_dim : " << npes_dim << std::endl;
-    // std::cout << "block_dim: " << block_dim << std::endl;
+    int coords[2];
+    MPI_Cart_coords(cart_comm, myrank, 2,  coords );
 
-    std::vector<int> init_arr;
-    init_arr.resize(n*n, INF);
-    PBlock D = PBlock(init_arr, n, n, 0, 0);
-    for (int i = 0; i < n; i++) {
-        D.set(i,i,0);
-    }
+    std::vector<int> npes_dim = {_dims[0], _dims[1]};
 
+
+
+
+    std::vector<int> block_dim = {
+        int(ceil(float(n) / float(npes_dim[0]))),
+        int(ceil(float(n) / float(npes_dim[1])))
+    };
+
+    int pad_r = n - block_dim[0] * npes_dim[0];
+    int pad_c = n - block_dim[1] * npes_dim[1];
+
+
+    int p_row = coords[0];
+    int p_col = coords[1];
+
+    // if (myrank == 0) {
+    //     // std::cout << "n: " << n << std::endl;
+    //     // std::cout << "npes_dim : " << npes_dim[0] << ", " << npes_dim[1] << std::endl;
+    //     // std::cout << "block_dim: " << block_dim[0] << ", " << block_dim[1] << std::endl;
+    //     // std::cout << "D dim: " << block_dim[0]*npes_dim[0] << ", " << block_dim[1] * npes_dim[1] << std::endl;
+    // }
+
+    PBlock D = PBlock( block_dim[0]*npes_dim[0], block_dim[1] * npes_dim[1], 0, 0);
 
     if (myrank == 0) {
-        if (!pad_even)
-            D.vec = d;
-        else {
-            PBlock DUnpadded = PBlock(d, n-1, n-1, 0, 0);
-            D.set_subblock(DUnpadded);
+        PBlock unpadded_D = PBlock(d, n, n, 0, 0);
+        D.set_subblock(unpadded_D);
+    }
+    else {
+        for (int i = 0; i < n; i++) {
+            D.set(i,i,0);
         }
     }
-    else D.vec.resize(n*n, INF);
-
-    //std::cout << "D size: " << D.vec.size() << std::endl;
-    //
-    // if (myrank == 0) {
-    //     for (int i = 1; i < npes; i++) {
-    //         int send_row = i / npes_dim;
-    //         int send_col = i % npes_dim;
-    //
-    //         PBlock sub_block = D.get_subblock(block_dim, block_dim, send_row * block_dim, send_col*block_dim);
-    //         MPI_Send(sub_block.vec.data(), block_dim*block_dim, MPI_INT, i, 0, comm);
-    //     }
-    //
-    // }
-    // else {
-    //     PBlock recv_block = PBlock(block_dim, block_dim, p_row*block_dim, p_col*block_dim);
-    //     MPI_Recv(recv_block.vec.data(), block_dim*block_dim, MPI_INT, 0, 0, comm, MPI_STATUS_IGNORE);
-    //     D.set_subblock(recv_block);
-    // }
-
-    MPI_Bcast(D.vec.data(), n*n, MPI_INT, 0, comm);
 
 
 
-    // std::this_thread::sleep_for(std::chrono::milliseconds(10*myrank));
-    // // std::cout << "rank " << myrank << "init D: " << std::endl;
-    // print_vec(D.vec, n, block_dim);
-    // std::this_thread::sleep_for(std::chrono::seconds(1));
+
+    if (myrank == 0)    D.print(block_dim[0], block_dim[1]);
+
+
+    MPI_Bcast(D.vec.data(), D.vec.size(), MPI_INT, 0, cart_comm);
+
+
+
+    std::this_thread::sleep_for(std::chrono::milliseconds(10*myrank));
+    // std::cout << "rank " << myrank << " init D: " << std::endl;
+    D.print(block_dim[0], block_dim[1]);
+    std::this_thread::sleep_for(std::chrono::seconds(1));
 
 
 
@@ -308,102 +285,88 @@ void broadcast_floyd(std::vector<int>& d, int n, MPI_Comm comm) {
     MPI_Comm_size(col_comm, &col_npes);
     MPI_Comm_rank(col_comm, &col_myrank);
 
+    // std::cout << "rank " << myrank << " row_npes: " << row_npes << std::endl;
+
+    // std::cout << "rank " << myrank << " col_npes: " << col_npes << std::endl;
+
+
 
 
     for (int k = 0; k < n; k++) {
 
-        int k_idx = k / block_dim;
+
+        int k_idx_c = k / block_dim[0];
+        int k_idx_r = k / block_dim[1];
+
+        if (myrank == 0) {
+            // std::cout << "Broadcasting row from " << k_idx_c << std::endl;
+        }
 
 
-        PBlock k_row_seg = D.get_subblock(1, block_dim, k, p_col * block_dim);
-        MPI_Bcast(k_row_seg.vec.data(), block_dim, MPI_INT, k_idx, col_comm);
+        PBlock k_row_seg = D.get_subblock(1, block_dim[1], k, p_col * block_dim[1]);
+        MPI_Bcast(k_row_seg.vec.data(), block_dim[1], MPI_INT, k_idx_c, col_comm);
         D.set_subblock(k_row_seg);
 
+        if (myrank == 0) {
+            // std::cout << "Broadcasting col from " << k_idx_r << std::endl;
+        }
 
-        PBlock k_col_seg = D.get_subblock(block_dim, 1, p_row*block_dim, k);
-        MPI_Bcast(k_col_seg.vec.data(), block_dim, MPI_INT, k_idx, row_comm);
+
+        PBlock k_col_seg = D.get_subblock(block_dim[0], 1, p_row*block_dim[0], k);
+        MPI_Bcast(k_col_seg.vec.data(), block_dim[0], MPI_INT, k_idx_r, row_comm);
         D.set_subblock(k_col_seg);
-        // if (p_row == k_row_idx) {
-        //     int bcast_from = k_row_idx;
-        //     PBlock k_col_seg = D.get_subblock(block_dim, 1, p_row * block_dim, k);
-        //     MPI_Bcast(k_col_seg.vec.data(), block_dim, MPI_INT, bcast_from, row_comm);
-        //     D.set_subblock(k_col_seg);
-        // }
-
-        MPI_Barrier(comm);
-
-        for (int i = 0; i < block_dim; i++) {
-            for (int j = 0; j < block_dim; j++) {
-
-                int idx = p_row * block_dim + i;
-                int jdx = p_col * block_dim + j;
 
 
+        MPI_Barrier(cart_comm);
+
+        for (int i = 0; i < block_dim[0]; i++) {
+            for (int j = 0; j < block_dim[1]; j++) {
+
+                int idx = p_row * block_dim[0] + i;
+                int jdx = p_col * block_dim[1] + j;
 
                 int new_val = std::min(D.get(idx,jdx), D.get(idx, k) + D.get(k, jdx) );
 
                 if (new_val != D.get(idx,jdx)) {
-                    // std::cout << "updating at [" << idx << ", " << jdx << "]: " << D.get(idx,jdx) << "-->" << new_val << std::endl;
+                    // // std::cout << "updating at [" << idx << ", " << jdx << "]: " << D.get(idx,jdx) << "-->" << new_val << std::endl;
                 }
                 D.set(idx, jdx, new_val);
             }
         }
 
-
     }
 
-    MPI_Barrier(comm);
+    MPI_Barrier(cart_comm);
 
 
-    // std::cout << std::endl;
+    // // std::cout << std::endl;
     //
     // std::this_thread::sleep_for(std::chrono::milliseconds(10*myrank));
-    // std::cout << "rank " << myrank << " final D: " << std::endl;
+    // // std::cout << "rank " << myrank << " final D: " << std::endl;
     // print_vec(D.vec, n, block_dim);
     // std::this_thread::sleep_for(std::chrono::seconds(1));
 
 
     if (myrank == 0) {
         for (int i = 1; i < npes; i++) {
-            int recv_row = i / npes_dim;
-            int recv_col = i % npes_dim;
 
-            PBlock recv_block = PBlock(block_dim, block_dim, recv_row * block_dim, recv_col * block_dim);
-            MPI_Recv(recv_block.vec.data(), block_dim*block_dim, MPI_INT, i, 0, comm, MPI_STATUS_IGNORE);
+            int recv_row = i / npes_dim[1];
+            int recv_col = i % npes_dim[1];
+
+            PBlock recv_block = PBlock(block_dim[0], block_dim[1], recv_row * block_dim[0], recv_col * block_dim[1]);
+            MPI_Recv(recv_block.vec.data(), block_dim[0]*block_dim[1], MPI_INT, i, 0, cart_comm, MPI_STATUS_IGNORE);
 
             D.set_subblock(recv_block);
         }
     }
     else {
-        PBlock myblock = D.get_subblock(block_dim, block_dim, p_row * block_dim, p_col * block_dim);
-        MPI_Send(myblock.vec.data(), block_dim*block_dim, MPI_INT, 0, 0, comm);
+        PBlock myblock = D.get_subblock(block_dim[0], block_dim[1], p_row * block_dim[0], p_col * block_dim[1]);
+        MPI_Send(myblock.vec.data(), block_dim[0]*block_dim[1], MPI_INT, 0, 0, cart_comm);
     }
 
-
-    // if (myrank == 0) {
-    //     d = out.vec;
-    // }
-
-    // print_vec(D.vec);
-
     if (myrank == 0) {
-        print_vec(D.vec, n, block_dim);
 
-        // std::vector<int> test_input = d;
-        // std::cout << "reference solution: " << std::endl;
-        // sequential_floyd(test_input, n);
-        // print_vec(test_input, n, block_dim);
-
-
-        if (!pad_even) {
-            d = D.vec;
-        }
-        else {
-            PBlock DUnpadded = D.get_subblock(n-1, n-1, 0, 0);
-            d = DUnpadded.vec;
-        }
-        // std::this_thread::sleep_for(std::chrono::seconds(1));
-        //
+        d = D.get_subblock(n,n,0,0).vec;
     }
 
 

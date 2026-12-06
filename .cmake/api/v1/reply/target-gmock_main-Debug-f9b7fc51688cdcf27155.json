@@ -72,7 +72,7 @@
 			"compileCommandFragments" : 
 			[
 				{
-					"fragment" : "-g -std=c++17 -fdiagnostics-color=always"
+					"fragment" : "-g -std=c++17"
 				},
 				{
 					"fragment" : "-Wall -Wshadow -Wundef -Wno-error=dangling-else -DGTEST_HAS_PTHREAD=1 -fexceptions -Wextra -Wno-unused-parameter -Wno-missing-field-initializers"
@@ -120,11 +120,11 @@
 	[
 		{
 			"backtrace" : 4,
-			"id" : "gmock::@d68da25237a7ca2351af"
+			"id" : "gtest::@f95b5c00bd49b3b4698d"
 		},
 		{
 			"backtrace" : 4,
-			"id" : "gtest::@f95b5c00bd49b3b4698d"
+			"id" : "gmock::@d68da25237a7ca2351af"
 		}
 	],
 	"id" : "gmock_main::@d68da25237a7ca2351af",

@@ -2,7 +2,7 @@
 	"artifacts" : 
 	[
 		{
-			"path" : "bin/broadcast"
+			"path" : "bin/pipelined"
 		}
 	],
 	"backtrace" : 1,
@@ -68,7 +68,7 @@
 			"compileCommandFragments" : 
 			[
 				{
-					"fragment" : "-g -std=c++17 -fdiagnostics-color=always"
+					"fragment" : "-g -std=c++17"
 				},
 				{
 					"backtrace" : 2,
@@ -122,7 +122,7 @@
 			"id" : "floyd_lib::@6890427a1f51a3e7e1df"
 		}
 	],
-	"id" : "broadcast::@6890427a1f51a3e7e1df",
+	"id" : "pipelined::@6890427a1f51a3e7e1df",
 	"link" : 
 	{
 		"commandFragments" : 
@@ -157,8 +157,8 @@
 		],
 		"language" : "CXX"
 	},
-	"name" : "broadcast",
-	"nameOnDisk" : "broadcast",
+	"name" : "pipelined",
+	"nameOnDisk" : "pipelined",
 	"paths" : 
 	{
 		"build" : ".",
@@ -179,7 +179,7 @@
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "apps/broadcast_main.cpp",
+			"path" : "apps/pipelined_main.cpp",
 			"sourceGroupIndex" : 0
 		}
 	],

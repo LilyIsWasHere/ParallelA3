@@ -1,0 +1,758 @@
+Start testing: Dec 06 14:28 EST
+----------------------------------------------------------
+1/29 Testing: SequentialFloyd.EmptyAndSingleNode
+1/29 Test: SequentialFloyd.EmptyAndSingleNode
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=SequentialFloyd.EmptyAndSingleNode" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"SequentialFloyd.EmptyAndSingleNode" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = SequentialFloyd.EmptyAndSingleNode
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SequentialFloyd
+[ RUN      ] SequentialFloyd.EmptyAndSingleNode
+[       OK ] SequentialFloyd.EmptyAndSingleNode (0 ms)
+[----------] 1 test from SequentialFloyd (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SequentialFloyd.EmptyAndSingleNode" end time: Dec 06 14:28 EST
+"SequentialFloyd.EmptyAndSingleNode" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/29 Testing: SequentialFloyd.IndirectPathBeatsDirectEdge
+2/29 Test: SequentialFloyd.IndirectPathBeatsDirectEdge
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=SequentialFloyd.IndirectPathBeatsDirectEdge" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"SequentialFloyd.IndirectPathBeatsDirectEdge" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = SequentialFloyd.IndirectPathBeatsDirectEdge
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SequentialFloyd
+[ RUN      ] SequentialFloyd.IndirectPathBeatsDirectEdge
+[       OK ] SequentialFloyd.IndirectPathBeatsDirectEdge (0 ms)
+[----------] 1 test from SequentialFloyd (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SequentialFloyd.IndirectPathBeatsDirectEdge" end time: Dec 06 14:28 EST
+"SequentialFloyd.IndirectPathBeatsDirectEdge" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/29 Testing: SequentialFloyd.LongChain
+3/29 Test: SequentialFloyd.LongChain
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=SequentialFloyd.LongChain" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"SequentialFloyd.LongChain" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = SequentialFloyd.LongChain
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SequentialFloyd
+[ RUN      ] SequentialFloyd.LongChain
+[       OK ] SequentialFloyd.LongChain (0 ms)
+[----------] 1 test from SequentialFloyd (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SequentialFloyd.LongChain" end time: Dec 06 14:28 EST
+"SequentialFloyd.LongChain" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/29 Testing: SequentialFloyd.ChainInReverseOrder
+4/29 Test: SequentialFloyd.ChainInReverseOrder
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=SequentialFloyd.ChainInReverseOrder" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"SequentialFloyd.ChainInReverseOrder" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = SequentialFloyd.ChainInReverseOrder
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SequentialFloyd
+[ RUN      ] SequentialFloyd.ChainInReverseOrder
+[       OK ] SequentialFloyd.ChainInReverseOrder (0 ms)
+[----------] 1 test from SequentialFloyd (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SequentialFloyd.ChainInReverseOrder" end time: Dec 06 14:28 EST
+"SequentialFloyd.ChainInReverseOrder" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/29 Testing: SequentialFloyd.UnreachableStaysInfAndNothingOverflows
+5/29 Test: SequentialFloyd.UnreachableStaysInfAndNothingOverflows
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=SequentialFloyd.UnreachableStaysInfAndNothingOverflows" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"SequentialFloyd.UnreachableStaysInfAndNothingOverflows" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = SequentialFloyd.UnreachableStaysInfAndNothingOverflows
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SequentialFloyd
+[ RUN      ] SequentialFloyd.UnreachableStaysInfAndNothingOverflows
+[       OK ] SequentialFloyd.UnreachableStaysInfAndNothingOverflows (0 ms)
+[----------] 1 test from SequentialFloyd (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SequentialFloyd.UnreachableStaysInfAndNothingOverflows" end time: Dec 06 14:28 EST
+"SequentialFloyd.UnreachableStaysInfAndNothingOverflows" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/29 Testing: SequentialFloyd.NoEdgesAtAll
+6/29 Test: SequentialFloyd.NoEdgesAtAll
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=SequentialFloyd.NoEdgesAtAll" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"SequentialFloyd.NoEdgesAtAll" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = SequentialFloyd.NoEdgesAtAll
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SequentialFloyd
+[ RUN      ] SequentialFloyd.NoEdgesAtAll
+[       OK ] SequentialFloyd.NoEdgesAtAll (0 ms)
+[----------] 1 test from SequentialFloyd (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SequentialFloyd.NoEdgesAtAll" end time: Dec 06 14:28 EST
+"SequentialFloyd.NoEdgesAtAll" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/29 Testing: SequentialFloyd.CompleteGraph
+7/29 Test: SequentialFloyd.CompleteGraph
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=SequentialFloyd.CompleteGraph" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"SequentialFloyd.CompleteGraph" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = SequentialFloyd.CompleteGraph
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SequentialFloyd
+[ RUN      ] SequentialFloyd.CompleteGraph
+[       OK ] SequentialFloyd.CompleteGraph (1 ms)
+[----------] 1 test from SequentialFloyd (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"SequentialFloyd.CompleteGraph" end time: Dec 06 14:28 EST
+"SequentialFloyd.CompleteGraph" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/29 Testing: Sizes/RandomGraph.MatchesReference/(2, 0.02)
+8/29 Test: Sizes/RandomGraph.MatchesReference/(2, 0.02)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/0" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(2, 0.02)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/0
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/0
+[       OK ] Sizes/RandomGraph.MatchesReference/0 (0 ms)
+[----------] 1 test from Sizes/RandomGraph (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(2, 0.02)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(2, 0.02)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/29 Testing: Sizes/RandomGraph.MatchesReference/(2, 0.1)
+9/29 Test: Sizes/RandomGraph.MatchesReference/(2, 0.1)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/1" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(2, 0.1)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/1
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/1
+[       OK ] Sizes/RandomGraph.MatchesReference/1 (0 ms)
+[----------] 1 test from Sizes/RandomGraph (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(2, 0.1)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(2, 0.1)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/29 Testing: Sizes/RandomGraph.MatchesReference/(2, 0.5)
+10/29 Test: Sizes/RandomGraph.MatchesReference/(2, 0.5)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/2" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(2, 0.5)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/2
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/2
+[       OK ] Sizes/RandomGraph.MatchesReference/2 (0 ms)
+[----------] 1 test from Sizes/RandomGraph (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(2, 0.5)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(2, 0.5)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/29 Testing: Sizes/RandomGraph.MatchesReference/(3, 0.02)
+11/29 Test: Sizes/RandomGraph.MatchesReference/(3, 0.02)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/3" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(3, 0.02)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/3
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/3
+[       OK ] Sizes/RandomGraph.MatchesReference/3 (0 ms)
+[----------] 1 test from Sizes/RandomGraph (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(3, 0.02)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(3, 0.02)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/29 Testing: Sizes/RandomGraph.MatchesReference/(3, 0.1)
+12/29 Test: Sizes/RandomGraph.MatchesReference/(3, 0.1)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/4" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(3, 0.1)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/4
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/4
+[       OK ] Sizes/RandomGraph.MatchesReference/4 (0 ms)
+[----------] 1 test from Sizes/RandomGraph (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(3, 0.1)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(3, 0.1)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/29 Testing: Sizes/RandomGraph.MatchesReference/(3, 0.5)
+13/29 Test: Sizes/RandomGraph.MatchesReference/(3, 0.5)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/5" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(3, 0.5)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/5
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/5
+[       OK ] Sizes/RandomGraph.MatchesReference/5 (0 ms)
+[----------] 1 test from Sizes/RandomGraph (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(3, 0.5)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(3, 0.5)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/29 Testing: Sizes/RandomGraph.MatchesReference/(7, 0.02)
+14/29 Test: Sizes/RandomGraph.MatchesReference/(7, 0.02)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/6" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(7, 0.02)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/6
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/6
+[       OK ] Sizes/RandomGraph.MatchesReference/6 (0 ms)
+[----------] 1 test from Sizes/RandomGraph (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(7, 0.02)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(7, 0.02)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/29 Testing: Sizes/RandomGraph.MatchesReference/(7, 0.1)
+15/29 Test: Sizes/RandomGraph.MatchesReference/(7, 0.1)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/7" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(7, 0.1)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/7
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/7
+[       OK ] Sizes/RandomGraph.MatchesReference/7 (0 ms)
+[----------] 1 test from Sizes/RandomGraph (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(7, 0.1)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(7, 0.1)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/29 Testing: Sizes/RandomGraph.MatchesReference/(7, 0.5)
+16/29 Test: Sizes/RandomGraph.MatchesReference/(7, 0.5)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/8" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(7, 0.5)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/8
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/8
+[       OK ] Sizes/RandomGraph.MatchesReference/8 (0 ms)
+[----------] 1 test from Sizes/RandomGraph (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(7, 0.5)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(7, 0.5)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/29 Testing: Sizes/RandomGraph.MatchesReference/(31, 0.02)
+17/29 Test: Sizes/RandomGraph.MatchesReference/(31, 0.02)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/9" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(31, 0.02)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/9
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/9
+[       OK ] Sizes/RandomGraph.MatchesReference/9 (0 ms)
+[----------] 1 test from Sizes/RandomGraph (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(31, 0.02)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(31, 0.02)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/29 Testing: Sizes/RandomGraph.MatchesReference/(31, 0.1)
+18/29 Test: Sizes/RandomGraph.MatchesReference/(31, 0.1)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/10" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(31, 0.1)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/10
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/10
+[       OK ] Sizes/RandomGraph.MatchesReference/10 (0 ms)
+[----------] 1 test from Sizes/RandomGraph (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(31, 0.1)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(31, 0.1)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/29 Testing: Sizes/RandomGraph.MatchesReference/(31, 0.5)
+19/29 Test: Sizes/RandomGraph.MatchesReference/(31, 0.5)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/11" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(31, 0.5)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/11
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/11
+[       OK ] Sizes/RandomGraph.MatchesReference/11 (0 ms)
+[----------] 1 test from Sizes/RandomGraph (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(31, 0.5)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(31, 0.5)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/29 Testing: Sizes/RandomGraph.MatchesReference/(64, 0.02)
+20/29 Test: Sizes/RandomGraph.MatchesReference/(64, 0.02)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/12" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(64, 0.02)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/12
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/12
+[       OK ] Sizes/RandomGraph.MatchesReference/12 (1 ms)
+[----------] 1 test from Sizes/RandomGraph (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(64, 0.02)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(64, 0.02)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/29 Testing: Sizes/RandomGraph.MatchesReference/(64, 0.1)
+21/29 Test: Sizes/RandomGraph.MatchesReference/(64, 0.1)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/13" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(64, 0.1)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/13
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/13
+[       OK ] Sizes/RandomGraph.MatchesReference/13 (5 ms)
+[----------] 1 test from Sizes/RandomGraph (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (5 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(64, 0.1)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(64, 0.1)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/29 Testing: Sizes/RandomGraph.MatchesReference/(64, 0.5)
+22/29 Test: Sizes/RandomGraph.MatchesReference/(64, 0.5)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/14" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(64, 0.5)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/14
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/14
+[       OK ] Sizes/RandomGraph.MatchesReference/14 (7 ms)
+[----------] 1 test from Sizes/RandomGraph (7 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (7 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(64, 0.5)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(64, 0.5)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+23/29 Testing: Sizes/RandomGraph.MatchesReference/(100, 0.02)
+23/29 Test: Sizes/RandomGraph.MatchesReference/(100, 0.02)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/15" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(100, 0.02)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/15
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/15
+[       OK ] Sizes/RandomGraph.MatchesReference/15 (5 ms)
+[----------] 1 test from Sizes/RandomGraph (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (5 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(100, 0.02)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(100, 0.02)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/29 Testing: Sizes/RandomGraph.MatchesReference/(100, 0.1)
+24/29 Test: Sizes/RandomGraph.MatchesReference/(100, 0.1)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/16" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(100, 0.1)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/16
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/16
+[       OK ] Sizes/RandomGraph.MatchesReference/16 (18 ms)
+[----------] 1 test from Sizes/RandomGraph (18 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (18 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(100, 0.1)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(100, 0.1)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+25/29 Testing: Sizes/RandomGraph.MatchesReference/(100, 0.5)
+25/29 Test: Sizes/RandomGraph.MatchesReference/(100, 0.5)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/17" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(100, 0.5)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/17
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/17
+[       OK ] Sizes/RandomGraph.MatchesReference/17 (23 ms)
+[----------] 1 test from Sizes/RandomGraph (23 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (23 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(100, 0.5)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(100, 0.5)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+26/29 Testing: Sizes/RandomGraph.MatchesReference/(257, 0.02)
+26/29 Test: Sizes/RandomGraph.MatchesReference/(257, 0.02)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/18" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(257, 0.02)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/18
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/18
+[       OK ] Sizes/RandomGraph.MatchesReference/18 (204 ms)
+[----------] 1 test from Sizes/RandomGraph (204 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (204 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.21 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(257, 0.02)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(257, 0.02)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+27/29 Testing: Sizes/RandomGraph.MatchesReference/(257, 0.1)
+27/29 Test: Sizes/RandomGraph.MatchesReference/(257, 0.1)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/19" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(257, 0.1)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/19
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/19
+[       OK ] Sizes/RandomGraph.MatchesReference/19 (283 ms)
+[----------] 1 test from Sizes/RandomGraph (283 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (284 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.29 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(257, 0.1)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(257, 0.1)" time elapsed: 00:00:00
+----------------------------------------------------------
+
+28/29 Testing: Sizes/RandomGraph.MatchesReference/(257, 0.5)
+28/29 Test: Sizes/RandomGraph.MatchesReference/(257, 0.5)
+Command: "/home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/bin/unit_tests" "--gtest_filter=Sizes/RandomGraph.MatchesReference/20" "--gtest_also_run_disabled_tests"
+Directory: /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template
+"Sizes/RandomGraph.MatchesReference/(257, 0.5)" start time: Dec 06 14:28 EST
+Output:
+----------------------------------------------------------
+Running main() from /home/lilyb/school/parallel/SLURM-Speed-Apini-Parallel-Floyd-Template/third_party/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = Sizes/RandomGraph.MatchesReference/20
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sizes/RandomGraph
+[ RUN      ] Sizes/RandomGraph.MatchesReference/20
+[       OK ] Sizes/RandomGraph.MatchesReference/20 (295 ms)
+[----------] 1 test from Sizes/RandomGraph (295 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (295 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.30 sec
+----------------------------------------------------------
+Test Passed.
+"Sizes/RandomGraph.MatchesReference/(257, 0.5)" end time: Dec 06 14:28 EST
+"Sizes/RandomGraph.MatchesReference/(257, 0.5)" time elapsed: 00:00:00
+----------------------------------------------------------
+

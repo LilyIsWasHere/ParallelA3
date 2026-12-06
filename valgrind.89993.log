@@ -1,0 +1,300 @@
+==89993== Memcheck, a memory error detector
+==89993== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==89993== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==89993== Command: ./bin/broadcast
+==89993== Parent PID: 89988
+==89993== 
+==89993== Thread 3:
+==89993== Syscall param writev(vector[1]) points to uninitialised byte(s)
+==89993==    at 0x4E6DAEB: __writev (writev.c:26)
+==89993==    by 0x4E6DAEB: writev (writev.c:24)
+==89993==    by 0x5FC08B2: pmix_ptl_base_send_handler (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5149337: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x514AF8E: event_base_loop (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x5EE7EB0: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x4DE0B63: start_thread (pthread_create.c:447)
+==89993==    by 0x4E6DC83: clone (clone.S:100)
+==89993==  Address 0x8f01bcc is 108 bytes inside a block of size 5,120 alloc'd
+==89993==    at 0x484DB80: realloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x5F2DBC0: pmix_bfrop_buffer_extend (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5F3C53B: pmix_bfrops_base_pack_byte (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5F3617F: pmix_bfrops_base_pack_buf (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5F3BD5D: pmix_bfrops_base_pack (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5E94BDF: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x514927F: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x514AF8E: event_base_loop (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x5EE7EB0: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x4DE0B63: start_thread (pthread_create.c:447)
+==89993==    by 0x4E6DC83: clone (clone.S:100)
+==89993==  Uninitialised value was created by a stack allocation
+==89993==    at 0x9052AAB: ??? (in /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_btl_vader.so)
+==89993== 
+==89993== 
+==89993== Process terminating with default action of signal 15 (SIGTERM)
+==89993==    at 0x4E5F75D: poll (poll.c:29)
+==89993==    by 0x514F73C: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x514AD87: event_base_loop (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x4F84F0D: ??? (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.40.30.3)
+==89993==    by 0x4DE0B63: start_thread (pthread_create.c:447)
+==89993==    by 0x4E6DC83: clone (clone.S:100)
+==89993== 
+==89993== HEAP SUMMARY:
+==89993==     in use at exit: 7,448,132 bytes in 16,134 blocks
+==89993==   total heap usage: 28,379 allocs, 12,245 frees, 10,015,641 bytes allocated
+==89993== 
+==89993== Thread 1:
+==89993== 1 bytes in 1 blocks are definitely lost in loss record 10 of 8,719
+==89993==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x4DF843E: strdup (strdup.c:42)
+==89993==    by 0x947C109: ???
+==89993==    by 0x946D7C3: ???
+==89993==    by 0x4FB52FA: mca_base_framework_components_register (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.40.30.3)
+==89993==    by 0x4FB56AA: mca_base_framework_register (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.40.30.3)
+==89993==    by 0x4FB571D: mca_base_framework_open (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.40.30.3)
+==89993==    by 0x49672B3: ompi_mpi_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.30.6)
+==89993==    by 0x48FDD81: PMPI_Init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.30.6)
+==89993==    by 0x112C11: main (broadcast_main.cpp:13)
+==89993== 
+==89993== 5 bytes in 1 blocks are definitely lost in loss record 1,435 of 8,719
+==89993==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x4DF843E: strdup (strdup.c:42)
+==89993==    by 0x4FAF227: opal_argv_append_nosize (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.40.30.3)
+==89993==    by 0x4FAF2B1: opal_argv_append (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.40.30.3)
+==89993==    by 0x4FAF965: ??? (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.40.30.3)
+==89993==    by 0x903D268: ??? (in /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_btl_tcp.so)
+==89993==    by 0x903FE48: mca_btl_tcp_component_init (in /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_btl_tcp.so)
+==89993==    by 0x4FCF24D: mca_btl_base_select (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.40.30.3)
+==89993==    by 0x902D2AD: mca_bml_r2_component_init (in /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_bml_r2.so)
+==89993==    by 0x4916928: mca_bml_base_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.30.6)
+==89993==    by 0x496729A: ompi_mpi_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.30.6)
+==89993==    by 0x48FDD81: PMPI_Init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.30.6)
+==89993== 
+==89993== 13 bytes in 1 blocks are definitely lost in loss record 2,711 of 8,719
+==89993==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x4DD3A27: __vasprintf_internal (vasprintf.c:116)
+==89993==    by 0x4E79FB2: __asprintf_chk (asprintf_chk.c:34)
+==89993==    by 0x4FA2A82: mca_base_component_to_string (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.40.30.3)
+==89993==    by 0x4954ADD: ??? (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.30.6)
+==89993==    by 0x9487D01: mca_pml_ob1_add_procs (in /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_pml_ob1.so)
+==89993==    by 0x496751B: ompi_mpi_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.30.6)
+==89993==    by 0x48FDD81: PMPI_Init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.30.6)
+==89993==    by 0x112C11: main (broadcast_main.cpp:13)
+==89993== 
+==89993== 20 bytes in 1 blocks are definitely lost in loss record 3,787 of 8,719
+==89993==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x4DF843E: strdup (strdup.c:42)
+==89993==    by 0x9580580: ??? (in /dev/shm/vader_segment.LilyBZephyrus.1000.fd950001.0)
+==89993==    by 0x400571E: call_init.part.0 (dl-init.c:74)
+==89993==    by 0x4005823: call_init (dl-init.c:120)
+==89993==    by 0x4005823: _dl_init (dl-init.c:121)
+==89993==    by 0x40015B1: _dl_catch_exception (dl-catch.c:211)
+==89993==    by 0x400CD6B: dl_open_worker (dl-open.c:829)
+==89993==    by 0x400CD6B: dl_open_worker (dl-open.c:792)
+==89993==    by 0x400151B: _dl_catch_exception (dl-catch.c:237)
+==89993==    by 0x400D153: _dl_open (dl-open.c:905)
+==89993==    by 0x4DDC263: dlopen_doit (dlopen.c:56)
+==89993==    by 0x400151B: _dl_catch_exception (dl-catch.c:237)
+==89993==    by 0x4001668: _dl_catch_error (dl-catch.c:256)
+==89993== 
+==89993== 24 bytes in 1 blocks are possibly lost in loss record 4,389 of 8,719
+==89993==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x4E6C770: tsearch (tsearch.c:338)
+==89993==    by 0x4D8ECB7: __add_to_environ (setenv.c:208)
+==89993==    by 0x4854906: setenv (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x4FC6186: opal_setenv (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.40.30.3)
+==89993==    by 0x55C72DB: ??? (in /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_schizo_orte.so)
+==89993==    by 0x509996E: orte_schizo_base_check_launch_environment (in /usr/lib/x86_64-linux-gnu/libopen-rte.so.40.30.3)
+==89993==    by 0x50A30D5: orte_init (in /usr/lib/x86_64-linux-gnu/libopen-rte.so.40.30.3)
+==89993==    by 0x4966EEB: ompi_mpi_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.30.6)
+==89993==    by 0x48FDD81: PMPI_Init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.30.6)
+==89993==    by 0x112C11: main (broadcast_main.cpp:13)
+==89993== 
+==89993== 30 bytes in 1 blocks are definitely lost in loss record 5,084 of 8,719
+==89993==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x94EB0CE: ??? (in /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_coll_libnbc.so)
+==89993==    by 0x94AF1DA: mca_coll_han_gather_intra (in /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_coll_han.so)
+==89993==    by 0x400571E: call_init.part.0 (dl-init.c:74)
+==89993==    by 0x4005823: call_init (dl-init.c:120)
+==89993==    by 0x4005823: _dl_init (dl-init.c:121)
+==89993==    by 0x40015B1: _dl_catch_exception (dl-catch.c:211)
+==89993==    by 0x400CD6B: dl_open_worker (dl-open.c:829)
+==89993==    by 0x400CD6B: dl_open_worker (dl-open.c:792)
+==89993==    by 0x400151B: _dl_catch_exception (dl-catch.c:237)
+==89993==    by 0x400D153: _dl_open (dl-open.c:905)
+==89993==    by 0x4DDC263: dlopen_doit (dlopen.c:56)
+==89993==    by 0x400151B: _dl_catch_exception (dl-catch.c:237)
+==89993==    by 0x4001668: _dl_catch_error (dl-catch.c:256)
+==89993== 
+==89993== 32 bytes in 1 blocks are definitely lost in loss record 5,361 of 8,719
+==89993==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x5F82271: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5F83900: pmix_gds_shmem_fetch (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5E9A7A4: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x514927F: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x514AF8E: event_base_loop (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x5EE7EB0: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x4DE0B63: start_thread (pthread_create.c:447)
+==89993==    by 0x4E6DC83: clone (clone.S:100)
+==89993== 
+==89993== 42 bytes in 3 blocks are definitely lost in loss record 5,894 of 8,719
+==89993==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x4DF843E: strdup (strdup.c:42)
+==89993==    by 0x5E9BBF4: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x514927F: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x514AF8E: event_base_loop (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x5EE7EB0: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x4DE0B63: start_thread (pthread_create.c:447)
+==89993==    by 0x4E6DC83: clone (clone.S:100)
+==89993== 
+==89993== 42 bytes in 3 blocks are definitely lost in loss record 5,895 of 8,719
+==89993==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x4DF843E: strdup (strdup.c:42)
+==89993==    by 0x5E9C5DB: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x514927F: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x514AF8E: event_base_loop (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x5EE7EB0: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x4DE0B63: start_thread (pthread_create.c:447)
+==89993==    by 0x4E6DC83: clone (clone.S:100)
+==89993== 
+==89993== 79 (64 direct, 15 indirect) bytes in 1 blocks are definitely lost in loss record 6,561 of 8,719
+==89993==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x9025389: ??? (in /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_mpool_hugepage.so)
+==89993==    by 0x4FA91DC: mca_base_framework_components_open (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.40.30.3)
+==89993==    by 0x4FDB4AE: ??? (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.40.30.3)
+==89993==    by 0x4FB579C: mca_base_framework_open (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.40.30.3)
+==89993==    by 0x4967267: ompi_mpi_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.30.6)
+==89993==    by 0x48FDD81: PMPI_Init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.30.6)
+==89993==    by 0x112C11: main (broadcast_main.cpp:13)
+==89993== 
+==89993== 112 (96 direct, 16 indirect) bytes in 3 blocks are definitely lost in loss record 6,836 of 8,719
+==89993==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x5F826CF: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5F83EE4: pmix_gds_shmem_fetch (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5E9A7A4: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x514927F: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x514AF8E: event_base_loop (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x5EE7EB0: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x4DE0B63: start_thread (pthread_create.c:447)
+==89993==    by 0x4E6DC83: clone (clone.S:100)
+==89993== 
+==89993== 138 (96 direct, 42 indirect) bytes in 3 blocks are definitely lost in loss record 6,944 of 8,719
+==89993==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x5F400C4: PMIx_Value_create (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5E9BA34: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x514927F: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x514AF8E: event_base_loop (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x5EE7EB0: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x4DE0B63: start_thread (pthread_create.c:447)
+==89993==    by 0x4E6DC83: clone (clone.S:100)
+==89993== 
+==89993== 320 bytes in 1 blocks are possibly lost in loss record 8,226 of 8,719
+==89993==    at 0x484D953: calloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x401459B: calloc (rtld-malloc.h:44)
+==89993==    by 0x401459B: allocate_dtv (dl-tls.c:370)
+==89993==    by 0x401459B: _dl_allocate_tls (dl-tls.c:629)
+==89993==    by 0x4DE16D6: allocate_stack (allocatestack.c:429)
+==89993==    by 0x4DE16D6: pthread_create@@GLIBC_2.34 (pthread_create.c:655)
+==89993==    by 0x4F86799: opal_thread_start (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.40.30.3)
+==89993==    by 0x4F8DC09: opal_progress_thread_init (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.40.30.3)
+==89993==    by 0x56139B6: ??? (in /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_ess_pmi.so)
+==89993==    by 0x50A3159: orte_init (in /usr/lib/x86_64-linux-gnu/libopen-rte.so.40.30.3)
+==89993==    by 0x4966EEB: ompi_mpi_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.30.6)
+==89993==    by 0x48FDD81: PMPI_Init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.30.6)
+==89993==    by 0x112C11: main (broadcast_main.cpp:13)
+==89993== 
+==89993== 320 bytes in 1 blocks are possibly lost in loss record 8,227 of 8,719
+==89993==    at 0x484D953: calloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x401459B: calloc (rtld-malloc.h:44)
+==89993==    by 0x401459B: allocate_dtv (dl-tls.c:370)
+==89993==    by 0x401459B: _dl_allocate_tls (dl-tls.c:629)
+==89993==    by 0x4DE16D6: allocate_stack (allocatestack.c:429)
+==89993==    by 0x4DE16D6: pthread_create@@GLIBC_2.34 (pthread_create.c:655)
+==89993==    by 0x5E7E43C: pmix_thread_start (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5EEE81D: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5EEEAEF: pmix_progress_thread_start (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5EEFA8F: pmix_rte_init (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5E904DC: PMIx_Init (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5E29A92: ext3x_client_init (in /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_pmix_ext3x.so)
+==89993==    by 0x5613A63: ??? (in /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_ess_pmi.so)
+==89993==    by 0x50A3159: orte_init (in /usr/lib/x86_64-linux-gnu/libopen-rte.so.40.30.3)
+==89993==    by 0x4966EEB: ompi_mpi_init (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.30.6)
+==89993== 
+==89993== 572 (384 direct, 188 indirect) bytes in 12 blocks are definitely lost in loss record 8,470 of 8,719
+==89993==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x5FE4DF2: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5F308FB: pmix_hash_fetch (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5F8371F: pmix_gds_shmem_fetch (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5E9A7A4: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x514927F: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x514AF8E: event_base_loop (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x5EE7EB0: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x4DE0B63: start_thread (pthread_create.c:447)
+==89993==    by 0x4E6DC83: clone (clone.S:100)
+==89993== 
+==89993== 4,152 bytes in 1 blocks are possibly lost in loss record 8,670 of 8,719
+==89993==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x5FD9767: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5F30912: pmix_hash_fetch (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5F960BA: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5E99BAE: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5FBE659: pmix_ptl_base_process_msg (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x514927F: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x514AF8E: event_base_loop (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x5EE7EB0: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x4DE0B63: start_thread (pthread_create.c:447)
+==89993==    by 0x4E6DC83: clone (clone.S:100)
+==89993== 
+==89993== 4,252 (96 direct, 4,156 indirect) bytes in 3 blocks are definitely lost in loss record 8,674 of 8,719
+==89993==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x5FE4DF2: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5F308FB: pmix_hash_fetch (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5F960BA: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5E99BAE: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5FBE659: pmix_ptl_base_process_msg (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x514927F: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x514AF8E: event_base_loop (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x5EE7EB0: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x4DE0B63: start_thread (pthread_create.c:447)
+==89993==    by 0x4E6DC83: clone (clone.S:100)
+==89993== 
+==89993== 4,448 (224 direct, 4,224 indirect) bytes in 7 blocks are definitely lost in loss record 8,678 of 8,719
+==89993==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x5FE4DF2: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5F308FB: pmix_hash_fetch (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5F960BA: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x5E9B28B: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x514927F: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x514AF8E: event_base_loop (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89993==    by 0x5EE7EB0: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89993==    by 0x4DE0B63: start_thread (pthread_create.c:447)
+==89993==    by 0x4E6DC83: clone (clone.S:100)
+==89993== 
+==89993== 4,608 bytes in 2 blocks are possibly lost in loss record 8,679 of 8,719
+==89993==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89993==    by 0x4004EDC: malloc (rtld-malloc.h:56)
+==89993==    by 0x4004EDC: _dlfo_mappings_segment_allocate (dl-find_object.c:217)
+==89993==    by 0x4004EDC: _dl_find_object_update_1 (dl-find_object.c:671)
+==89993==    by 0x4004EDC: _dl_find_object_update (dl-find_object.c:805)
+==89993==    by 0x400DC27: dl_open_worker_begin (dl-open.c:756)
+==89993==    by 0x400151B: _dl_catch_exception (dl-catch.c:237)
+==89993==    by 0x400CD0F: dl_open_worker (dl-open.c:803)
+==89993==    by 0x400151B: _dl_catch_exception (dl-catch.c:237)
+==89993==    by 0x400D153: _dl_open (dl-open.c:905)
+==89993==    by 0x4DDC263: dlopen_doit (dlopen.c:56)
+==89993==    by 0x400151B: _dl_catch_exception (dl-catch.c:237)
+==89993==    by 0x4001668: _dl_catch_error (dl-catch.c:256)
+==89993==    by 0x4DDBD42: _dlerror_run (dlerror.c:138)
+==89993==    by 0x4DDC31E: dlopen_implementation (dlopen.c:71)
+==89993==    by 0x4DDC31E: dlopen@@GLIBC_2.34 (dlopen.c:81)
+==89993== 
+==89993== LEAK SUMMARY:
+==89993==    definitely lost: 1,145 bytes in 41 blocks
+==89993==    indirectly lost: 8,641 bytes in 18 blocks
+==89993==      possibly lost: 9,424 bytes in 6 blocks
+==89993==    still reachable: 7,428,922 bytes in 16,069 blocks
+==89993==         suppressed: 0 bytes in 0 blocks
+==89993== Reachable blocks (those to which a pointer was found) are not shown.
+==89993== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==89993== 
+==89993== For lists of detected and suppressed errors, rerun with: -s
+==89993== ERROR SUMMARY: 20 errors from 20 contexts (suppressed: 0 from 0)

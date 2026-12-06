@@ -1,0 +1,123 @@
+==89991== Memcheck, a memory error detector
+==89991== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==89991== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==89991== Command: ./bin/broadcast
+==89991== Parent PID: 89988
+==89991== 
+==89991== Thread 3:
+==89991== Syscall param writev(vector[1]) points to uninitialised byte(s)
+==89991==    at 0x4E6DAEB: __writev (writev.c:26)
+==89991==    by 0x4E6DAEB: writev (writev.c:24)
+==89991==    by 0x5FC08B2: pmix_ptl_base_send_handler (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89991==    by 0x5149337: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89991==    by 0x514AF8E: event_base_loop (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89991==    by 0x5EE7EB0: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89991==    by 0x4DE0B63: start_thread (pthread_create.c:447)
+==89991==    by 0x4E6DC83: clone (clone.S:100)
+==89991==  Address 0x8f027bc is 108 bytes inside a block of size 5,120 alloc'd
+==89991==    at 0x484DB80: realloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89991==    by 0x5F2DBC0: pmix_bfrop_buffer_extend (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89991==    by 0x5F3C53B: pmix_bfrops_base_pack_byte (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89991==    by 0x5F3617F: pmix_bfrops_base_pack_buf (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89991==    by 0x5F3BD5D: pmix_bfrops_base_pack (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89991==    by 0x5E94BDF: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89991==    by 0x514927F: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89991==    by 0x514AF8E: event_base_loop (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89991==    by 0x5EE7EB0: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89991==    by 0x4DE0B63: start_thread (pthread_create.c:447)
+==89991==    by 0x4E6DC83: clone (clone.S:100)
+==89991==  Uninitialised value was created by a stack allocation
+==89991==    at 0x9052AAB: ??? (in /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_btl_vader.so)
+==89991== 
+==89991== Thread 1:
+==89991== Invalid write of size 2
+==89991==    at 0x4852EB3: memmove (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89991==    by 0x4F97F0D: opal_convertor_unpack (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.40.30.3)
+==89991==    by 0x948E35E: mca_pml_ob1_recv_frag_callback_match (in /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_pml_ob1.so)
+==89991==    by 0x9052CF4: mca_btl_vader_poll_handle_frag (in /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_btl_vader.so)
+==89991==    by 0x9053043: ??? (in /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_btl_vader.so)
+==89991==    by 0x4F813B3: opal_progress (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.40.30.3)
+==89991==    by 0x9493244: mca_pml_ob1_recv (in /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_pml_ob1.so)
+==89991==    by 0x4921B36: ompi_coll_base_bcast_intra_basic_linear (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.30.6)
+==89991==    by 0x950566F: ompi_coll_tuned_bcast_intra_dec_fixed (in /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_coll_tuned.so)
+==89991==    by 0x48E190F: PMPI_Bcast (in /usr/lib/x86_64-linux-gnu/libmpi.so.40.30.6)
+==89991==    by 0x11D862: broadcast_floyd(std::vector<int, std::allocator<int> >&, int, ompi_communicator_t*) (broadcast_floyd.cpp:231)
+==89991==    by 0x112D49: main (broadcast_main.cpp:29)
+==89991==  Address 0xa531000 is 0 bytes after a block of size 4,000 alloc'd
+==89991==    at 0x4846FA3: operator new(unsigned long) (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89991==    by 0x119377: std::__new_allocator<int>::allocate(unsigned long, void const*) (new_allocator.h:151)
+==89991==    by 0x118EB6: allocate (alloc_traits.h:482)
+==89991==    by 0x118EB6: std::_Vector_base<int, std::allocator<int> >::_M_allocate(unsigned long) (stl_vector.h:381)
+==89991==    by 0x11E6C1: std::vector<int, std::allocator<int> >::reserve(unsigned long) (vector.tcc:79)
+==89991==    by 0x11DEA8: PBlock::get_row(int) (broadcast_floyd.cpp:64)
+==89991==    by 0x11D7E8: broadcast_floyd(std::vector<int, std::allocator<int> >&, int, ompi_communicator_t*) (broadcast_floyd.cpp:227)
+==89991==    by 0x112D49: main (broadcast_main.cpp:29)
+==89991== 
+
+valgrind: m_mallocfree.c:279 (mk_plain_bszB): Assertion 'bszB != 0' failed.
+valgrind: This is probably caused by your program erroneously writing past the
+end of a heap block and corrupting heap metadata.  If you fix any
+invalid writes reported by Memcheck, this assertion failure will
+probably go away.  Please try that before reporting this as a bug.
+
+
+host stacktrace:
+==89991==    at 0x58044A9A: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+==89991==    by 0x58044BDF: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+==89991==    by 0x58044D75: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+==89991==    by 0x5804D04C: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+==89991==    by 0x5804F375: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+==89991==    by 0x5800525C: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+==89991==    by 0x580054AD: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+==89991==    by 0x5809E9C8: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+==89991==    by 0x580EB087: ??? (in /usr/libexec/valgrind/memcheck-amd64-linux)
+
+sched status:
+  running_tid=1
+
+Thread 1: status = VgTs_Runnable (lwpid 89991)
+==89991==    at 0x4846FA3: operator new(unsigned long) (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89991==    by 0x119377: std::__new_allocator<int>::allocate(unsigned long, void const*) (new_allocator.h:151)
+==89991==    by 0x118EB6: allocate (alloc_traits.h:482)
+==89991==    by 0x118EB6: std::_Vector_base<int, std::allocator<int> >::_M_allocate(unsigned long) (stl_vector.h:381)
+==89991==    by 0x11B9CC: std::_Vector_base<int, std::allocator<int> >::_M_create_storage(unsigned long) (stl_vector.h:398)
+==89991==    by 0x11B20E: std::_Vector_base<int, std::allocator<int> >::_Vector_base(unsigned long, std::allocator<int> const&) (stl_vector.h:335)
+==89991==    by 0x11ABA4: std::vector<int, std::allocator<int> >::vector(std::vector<int, std::allocator<int> > const&) (stl_vector.h:603)
+==89991==    by 0x11D88D: broadcast_floyd(std::vector<int, std::allocator<int> >&, int, ompi_communicator_t*) (broadcast_floyd.cpp:234)
+==89991==    by 0x112D49: main (broadcast_main.cpp:29)
+client stack range: [0x1FFEFFB000 0x1FFF000FFF] client SP: 0x1FFEFFEF70
+valgrind stack range: [0x10090B2000 0x10091B1FFF] top usage: 18232 of 1048576
+
+Thread 2: status = VgTs_WaitSys syscall 7 (lwpid 89998)
+==89991==    at 0x4E5F75D: poll (poll.c:29)
+==89991==    by 0x514F73C: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89991==    by 0x514AD87: event_base_loop (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89991==    by 0x4F84F0D: ??? (in /usr/lib/x86_64-linux-gnu/libopen-pal.so.40.30.3)
+==89991==    by 0x4DE0B63: start_thread (pthread_create.c:447)
+==89991==    by 0x4E6DC83: clone (clone.S:100)
+client stack range: [0x561A000 0x5E18FFF] client SP: 0x5E18D60
+valgrind stack range: [0x100BB17000 0x100BC16FFF] top usage: 3448 of 1048576
+
+Thread 3: status = VgTs_WaitSys syscall 232 (lwpid 90002)
+==89991==    at 0x4E6E292: epoll_wait (epoll_wait.c:30)
+==89991==    by 0x514FEF4: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89991==    by 0x514AD87: event_base_loop (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89991==    by 0x5EE7EB0: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89991==    by 0x4DE0B63: start_thread (pthread_create.c:447)
+==89991==    by 0x4E6DC83: clone (clone.S:100)
+client stack range: [0x605A000 0x6858FFF] client SP: 0x6858D30
+valgrind stack range: [0x100C017000 0x100C116FFF] top usage: 5992 of 1048576
+
+
+Note: see also the FAQ in the source distribution.
+It contains workarounds to several common problems.
+In particular, if Valgrind aborted or crashed after
+identifying problems in your program, there's a good chance
+that fixing those problems will prevent Valgrind aborting or
+crashing, especially if it happened in m_mallocfree.c.
+
+If that doesn't help, please report this bug to: www.valgrind.org
+
+In the bug report, send all the above text, the valgrind
+version, and what OS and version you are using.  Thanks.
+

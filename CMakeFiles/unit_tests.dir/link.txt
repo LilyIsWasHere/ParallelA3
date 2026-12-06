@@ -1,0 +1,1 @@
+/usr/bin/c++ -g CMakeFiles/unit_tests.dir/tests/test_sequential.cpp.o -o bin/unit_tests  -Wl,-rpath,/usr/lib/x86_64-linux-gnu/openmpi/lib libfloyd_lib.a lib/libgtest_main.a /usr/lib/x86_64-linux-gnu/openmpi/lib/libmpi_cxx.so /usr/lib/x86_64-linux-gnu/openmpi/lib/libmpi.so lib/libgtest.a 

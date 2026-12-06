@@ -1,0 +1,8 @@
+bin/
+build/
+results/
+third_party/googletest/
+__pycache__/
+build-cmake/
+cmake-build-*/
+.idea/

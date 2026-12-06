@@ -1,0 +1,1 @@
+/usr/bin/c++ -g CMakeFiles/sequential.dir/apps/sequential_main.cpp.o -o bin/sequential  -Wl,-rpath,/usr/lib/x86_64-linux-gnu/openmpi/lib libfloyd_lib.a /usr/lib/x86_64-linux-gnu/openmpi/lib/libmpi_cxx.so /usr/lib/x86_64-linux-gnu/openmpi/lib/libmpi.so 

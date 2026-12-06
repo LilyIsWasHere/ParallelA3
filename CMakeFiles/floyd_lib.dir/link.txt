@@ -1,0 +1,2 @@
+/usr/bin/ar qc libfloyd_lib.a CMakeFiles/floyd_lib.dir/src/common.cpp.o CMakeFiles/floyd_lib.dir/src/sequential_floyd.cpp.o CMakeFiles/floyd_lib.dir/src/broadcast_floyd.cpp.o CMakeFiles/floyd_lib.dir/src/pipelined_floyd.cpp.o
+/usr/bin/ranlib libfloyd_lib.a

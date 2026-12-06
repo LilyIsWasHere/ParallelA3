@@ -1,0 +1,31 @@
+==89994== Memcheck, a memory error detector
+==89994== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==89994== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==89994== Command: ./bin/broadcast
+==89994== Parent PID: 89988
+==89994== 
+==89994== Thread 3:
+==89994== Syscall param writev(vector[1]) points to uninitialised byte(s)
+==89994==    at 0x4E6DAEB: __writev (writev.c:26)
+==89994==    by 0x4E6DAEB: writev (writev.c:24)
+==89994==    by 0x5FC08B2: pmix_ptl_base_send_handler (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89994==    by 0x5149337: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89994==    by 0x514AF8E: event_base_loop (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89994==    by 0x5EE7EB0: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89994==    by 0x4DE0B63: start_thread (pthread_create.c:447)
+==89994==    by 0x4E6DC83: clone (clone.S:100)
+==89994==  Address 0x8f017bc is 108 bytes inside a block of size 5,120 alloc'd
+==89994==    at 0x484DB80: realloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==89994==    by 0x5F2DBC0: pmix_bfrop_buffer_extend (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89994==    by 0x5F3C53B: pmix_bfrops_base_pack_byte (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89994==    by 0x5F3617F: pmix_bfrops_base_pack_buf (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89994==    by 0x5F3BD5D: pmix_bfrops_base_pack (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89994==    by 0x5E94BDF: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89994==    by 0x514927F: ??? (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89994==    by 0x514AF8E: event_base_loop (in /usr/lib/x86_64-linux-gnu/libevent_core-2.1.so.7.0.1)
+==89994==    by 0x5EE7EB0: ??? (in /usr/lib/x86_64-linux-gnu/pmix2/lib/libpmix.so.2.13.1)
+==89994==    by 0x4DE0B63: start_thread (pthread_create.c:447)
+==89994==    by 0x4E6DC83: clone (clone.S:100)
+==89994==  Uninitialised value was created by a stack allocation
+==89994==    at 0x9052AAB: ??? (in /usr/lib/x86_64-linux-gnu/openmpi/lib/openmpi3/mca_btl_vader.so)
+==89994== 

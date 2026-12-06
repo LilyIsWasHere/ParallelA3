@@ -6,3 +6,4 @@ __pycache__/
 build-cmake/
 cmake-build-*/
 .idea/
+CMakeCache.txt

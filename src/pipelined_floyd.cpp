@@ -426,16 +426,6 @@ void pipelined_floyd(std::vector<int>& d, int n, MPI_Comm comm) {
 
     if (myrank == 0) {
 
-
-
-        D.print(block_dim[0], block_dim[1]);
-
-        // std::cout << "seq ref: " << std::endl;
-        std::vector<int> d_clone =d;
-        sequential_floyd(d_clone, n);
-        PBlock Ref = PBlock(d_clone, n, n, 0, 0);
-        Ref.print(block_dim[0], block_dim[1]);
-
         d = D.get_subblock(n,n,0,0).vec;
     }
 

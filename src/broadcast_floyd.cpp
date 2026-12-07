@@ -32,7 +32,7 @@ int digits(int n) {
 }
 
 void printMatrix(const std::vector<int>& flat, int rows, int cols, int p_rows, int p_cols) {
-
+    return;
     std::string str = "";
     for (int r = 0; r < rows; ++r) {
         if (r != 0 && r%p_rows == 0) str.append("\n");
@@ -255,9 +255,33 @@ void broadcast_floyd(std::vector<int>& d, int n, MPI_Comm comm) {
     if (myrank == 0)    D.print(block_dim[0], block_dim[1]);
 
 
-    MPI_Bcast(D.vec.data(), D.vec.size(), MPI_INT, 0, cart_comm);
+
+    if (myrank == 0) {
+        for (int i = 0; i < npes_dim[0]; i++) {
+            for (int j = 0; j < npes_dim[1]; j++) {
+
+                PBlock send_block = D.get_subblock(block_dim[0], block_dim[1], block_dim[0]*i, block_dim[1]*j);
+                int target_coords[2] = {i,j};
+                int target_rank;
+                if (target_coords[0] == coords[0] && target_coords[1] == coords[1]) continue;
+
+                MPI_Cart_rank(cart_comm, target_coords, &target_rank);
+
+                MPI_Send(send_block.vec.data(), send_block.vec.size(), MPI_INT, target_rank, 0, cart_comm);
+            }
+        }
 
 
+        PBlock my_subblock = D.get_subblock(block_dim[0], block_dim[1], 0, 0);
+        D.vec = std::vector<int>(D.vec.size(), INF);
+        D.set_subblock(my_subblock);
+    }
+    else {
+
+        PBlock recv_block = D.get_subblock(block_dim[0], block_dim[1], block_dim[0]*p_row, block_dim[1]*p_col);
+        MPI_Recv(recv_block.vec.data(), recv_block.vec.size(), MPI_INT, 0, 0, cart_comm, MPI_STATUS_IGNORE);
+        D.set_subblock(recv_block);
+    }
 
     std::this_thread::sleep_for(std::chrono::milliseconds(10*myrank));
     // std::cout << "rank " << myrank << " init D: " << std::endl;
@@ -317,7 +341,7 @@ void broadcast_floyd(std::vector<int>& d, int n, MPI_Comm comm) {
         D.set_subblock(k_col_seg);
 
 
-        MPI_Barrier(cart_comm);
+
 
         for (int i = 0; i < block_dim[0]; i++) {
             for (int j = 0; j < block_dim[1]; j++) {
@@ -336,7 +360,6 @@ void broadcast_floyd(std::vector<int>& d, int n, MPI_Comm comm) {
 
     }
 
-    MPI_Barrier(cart_comm);
 
 
     // // std::cout << std::endl;
